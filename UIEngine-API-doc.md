@@ -118,6 +118,7 @@ uiSchema.props.value = 'any value'
 
 
 ### Data
+1. Data Node
 * Fetch Data Node 
 A. By UINode(recommend)
 ``` Typescript
@@ -144,6 +145,23 @@ dataNode.key = 'value';
 const error = dataNode.error;
 // or any data
 const key = dataNode.key;
+```
+
+2. Data Pool
+
+* Get the Pool
+``` Typescript
+const pool = data.pool
+```
+
+* Get the Pool data
+``` Typescript
+// Get by domain name, 
+const data = data.pool('foo.bar', 'my');
+// or use domain:data
+const data = data.pool('my:foo.bar')
+// Via domain func
+const data = data.domain('my').pool('foo.bar');
 ```
 
 ### State
