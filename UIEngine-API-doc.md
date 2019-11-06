@@ -27,7 +27,7 @@ engine.config.register(configs);
 
 * Get Root UI Node
 ``` TypeScript
-const rootNode = engine.layout('layout_id')
+const rootNode = engine.ui.layout('layout_id')
 ```
 
 * Active Layout
@@ -37,9 +37,9 @@ If the layout did not loaded, it will load first, active Layout will set default
 _The Layout object same as ui.layout_
 
 ``` TypeScript
-engine.layout('layout_id').active();
+engine.ui.layout('layout_id').active();
 // or
-engine.layout.active('layout_id');
+engine.ui.layout.active('layout_id');
 ```
 
 * Replace Layout
@@ -47,8 +47,24 @@ engine.layout.active('layout_id');
 Alias layout.active , replace Layout will also active the layout
 
 ``` TypeScript
-engine.layout('layout_id').replace();
+engine.ui.layout('layout_id').replace();
 ```
+
+* Request 
+1. An endpoint URL
+
+``` TypeScript
+const promise = engine.request.url('/api/end/poing');
+promise.then((result) => {}).error(() => {});
+```
+
+2. An lineage domain like foo.bar
+
+``` TypeScript
+engine.request.object('foo.bar');
+promise.then((result) => {}).error(() => {});
+```
+
 
 ## Node
 Operate 3 kinds of nodes on UIEngine, UI Node(ui), Data Node(data), State Node(state)
@@ -60,15 +76,15 @@ Any UiNode update will rerender the UI
 1. UINode
 * Fetch a Node from current layout by UI Schema Props:
 ``` TypeScript
-import { ui } from 'uiengine'
+import { engine } from 'uiengine'
 // given layout id 
-const uiNode = ui({id: "any_id_you_defined"}, 'layout_id');
+const uiNode = engine.ui({id: "any_id_you_defined"}, 'layout_id');
 // or don't given layout id, get the actived Layout
-const uiNode = ui({id: "any_id_you_defined"});
+const uiNode = engine.ui({id: "any_id_you_defined"});
 // or use lineage way
-const uiNode = ui.layout('layout-id').select({id: "any_id_you_defined"});
+const uiNode = engine.ui.layout('layout-id').select({id: "any_id_you_defined"});
 // or default layout
-const uiNode = ui.select({id: "any_id_you_defined"});
+const uiNode = engine.ui.select({id: "any_id_you_defined"});
 ```
 
 * Delete a selected Node
@@ -124,15 +140,15 @@ A. By UINode(recommend)
 ``` Typescript
 const dataNode = uiNode.data;
 ```
-B. By data func
+B. By engine func
 ``` Typescript
-import { data } from 'uiengine'
+import { engine } from 'uiengine'
 // method 1:
-const dataNode = data({id: 'any-id'}, 'layout_id');
+const dataNode = engine.ui({id: 'any-id'}, 'layout_id').data;
 // method 2: 
-const dataNode = data.layout('layout_id').select({id: 'any-id'});
+const dataNode = engine.ui.layout('layout_id').select({id: 'any-id'}).data;
 // method 3:
-const dataNode = data.select({id: 'any-id'});
+const dataNode = engine.ui.select({id: 'any-id'}).data;
 ```
 * Update Data Node, Component will be rerendered
 ``` Typescript
@@ -151,17 +167,17 @@ const key = dataNode.key;
 
 * Get the Pool
 ``` Typescript
-const pool = data.pool
+const pool = engine.pool
 ```
 
 * Get the Pool data
 ``` Typescript
 // Get by domain name, 
-const data = data.pool('foo.bar', 'my');
+const data = engine.pool('foo.bar', 'my');
 // or use domain:data
-const data = data.pool('my:foo.bar')
+const data = engine.pool('my:foo.bar')
 // Via domain func
-const data = data.domain('my').pool('foo.bar');
+const data = engine.domain('my').pool('foo.bar');
 ```
 
 ### State
@@ -174,14 +190,13 @@ const stateNode = uiNode.state;
 ```
 B. By state func
 ``` Typescript
-import { state } from 'uiengine'
-// Post an params
-const stateNode = state({id: 'any-id'}, 'layout_id');
-// or 
-const stateNode = state.layout('layout_id').select({id: 'any-id'});
-
-// or default layout
-const stateNode = state.select({id: 'any-id'});
+import { engine } from 'uiengine'
+// method 1:
+const stateNode = engine.ui({id: 'any-id'}, 'layout_id').state;
+// method 2: 
+const stateNode = engine.ui.layout('layout_id').select({id: 'any-id'}).state;
+// method 3:
+const stateNode = engine.ui.select({id: 'any-id'}).state;
 ```
 
 * Get State Node
