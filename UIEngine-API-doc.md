@@ -11,23 +11,23 @@ import { engine } from 'uiengine'
 A. Plugins
 ``` TypeScript
 import * as plugins from './plugins';
-engine.plugin.register(plugins);
+engine.register.plugin(plugins);
 ```
 B. Listeners
 ``` TypeScript
 import * as listeners from './configs';
-engine.listener.register(listeners);
+engine.register.listener(listeners);
 ```
 
 C. Configs
 ``` TypeScript
 import * as configs from './configs';
-engine.config.register(configs);
+engine.register.config(configs);
 ```
 
 * Get Root UI Node
 ``` TypeScript
-const rootNode = engine.ui.layout('layout_id')
+const rootNode = engine.ui.layout('layout_id').select()
 ```
 
 * Active Layout
@@ -54,14 +54,14 @@ engine.ui.layout('layout_id').replace();
 1. An endpoint URL
 
 ``` TypeScript
-const promise = engine.request.url('/api/end/poing');
+const promise = engine.request.query('/api/end/poing');
 promise.then((result) => {}).error(() => {});
 ```
 
 2. An lineage domain like foo.bar
 
 ``` TypeScript
-engine.request.object('foo.bar');
+engine.request.get('foo.bar');
 promise.then((result) => {}).error(() => {});
 ```
 
@@ -81,10 +81,10 @@ import { engine } from 'uiengine'
 const uiNode = engine.ui({id: "any_id_you_defined"}, 'layout_id');
 // or don't given layout id, get the actived Layout
 const uiNode = engine.ui({id: "any_id_you_defined"});
-// or use lineage way
-const uiNode = engine.ui.layout('layout-id').select({id: "any_id_you_defined"});
 // or default layout
 const uiNode = engine.ui.select({id: "any_id_you_defined"});
+// or full lineage way
+const uiNode = engine.ui.layout('layout-id').select({id: "any_id_you_defined"});
 ```
 
 * Delete a selected Node
