@@ -112,6 +112,23 @@ uiNode.schema.update({component: 'antd:Input'})
 uiNode.render();
 ```
 
+* Node select function: parent
+``` Typescript
+// use schema prop selector: {propName: 'prop'} 
+uiNode.parent({propName: 'prop'})
+```
+
+* Node select function: children
+``` Typescript
+// use schema prop selector: {propName: 'prop'} 
+uiNode.children({propName: 'prop'})
+```
+* Node select function: siblings
+``` Typescript
+// use schema prop selector: {propName: 'prop'} 
+uiNode.siblings({propName: 'prop'})
+```
+
 2. UI Schema
 Any Schema update will rerender the UI
 
