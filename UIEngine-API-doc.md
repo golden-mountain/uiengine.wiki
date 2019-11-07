@@ -11,18 +11,29 @@ import { engine } from 'uiengine'
 A. Plugins
 ``` TypeScript
 import * as plugins from './plugins';
-engine.register.plugin(plugins);
+// register plugin
+engine.register.plugin.set(plugins);
+// get plugins registered, if empty params given, get all
+engine.register.plugin.get();
+engine.register.plugin.get('plugin-id');
 ```
 B. Listeners
 ``` TypeScript
 import * as listeners from './configs';
-engine.register.listener(listeners);
+// register listeners
+engine.register.listener.set(listeners);
+// get listeners are running
+engine.register.listener.get();
+engine.register.listener.get('listener-id');
 ```
 
 C. Configs
 ``` TypeScript
 import * as configs from './configs';
-engine.register.config(configs);
+// set engine config 
+engine.config.set(configs);
+// get config
+engine.config.get('foo.bar');
 ```
 
 * Get Root UI Node
@@ -47,27 +58,31 @@ engine.ui.layout.active('layout_id');
 Alias layout.active , replace Layout will also active the layout
 
 ``` TypeScript
-engine.ui.layout('layout_id').replace();
+// layout object could be a schema path or an object of ILayoutObject
+engine.ui.layout('layout_id').replaceWith(layoutObject);
 ```
 
 * Request 
 1. An endpoint URL
 
 ``` TypeScript
-const promise = engine.request.query('/api/end/poing');
+// config Object is optional, please refer axios settings
+// except get, post, put,  delete and other axios methods are avaliable
+const promise = engine.request.get('/api/end/poing', configObject={});
 promise.then((result) => {}).error(() => {});
 ```
 
 2. An lineage domain like foo.bar
 
 ``` TypeScript
-engine.request.get('foo.bar');
+// config Object is optional, please refer axios settings
+engine.request.get('foo.bar', configObject={});
 promise.then((result) => {}).error(() => {});
 ```
 
 
 ## Node
-Operate 3 kinds of nodes on UIEngine, UI Node(ui), Data Node(data), State Node(state)
+Operate 3 types of node on UIEngine, UI Node(ui), Data Node(data), State Node(state)
 
 Any UiNode update will rerender the UI
 
@@ -234,27 +249,27 @@ import { engine } from 'uiengine'
 ```
 * Get plugins register info
 ``` Typescript
-const name = engine.plugin.info('name');
+const name = engine.plugin('plugin_id').info('name');
 // or 
-const name = engine.plugin.info.name
+const name = engine.plugin('plugin_id').info.name
 ```
 
 * Get plugins params
 ``` Typescript
-const key = engine.plugin.params.get('key')
+const key = engine.plugin('plugin_id').params.get('key')
 // or 
 const key = engine.plugin.params.key;
 ```
 
 * Inject plugins with params
 ``` Typescript
-en.plugin.params.set({key: 'value'});
+en.plugin('plugin_id').params.set({key: 'value'});
 // or 
-engine.plugin.params.key = 'value';
+engine.plugin('plugin_id').params.key = 'value';
 ```
 
 * Inject a new plugin
 ``` Typescript
 import {MyPlugin} from './plugins/MyPlugin'
-engine.plugin.load(MyPlugin);
+engine.plugin('plugin_id').load(MyPlugin);
 ```
