@@ -100,6 +100,8 @@ const uiNode = engine.ui({id: "any_id_you_defined"});
 const uiNode = engine.ui.select({id: "any_id_you_defined"});
 // or full lineage way
 const uiNode = engine.ui.layout('layout-id').select({id: "any_id_you_defined"});
+// or if you have a uiNode, want use the functional way to operate it
+const newUiNode = engine.ui.select(uiNode)
 ```
 
 * Delete a selected Node
@@ -181,6 +183,8 @@ const dataNode = engine.ui({id: 'any-id'}, 'layout_id').data;
 const dataNode = engine.ui.layout('layout_id').select({id: 'any-id'}).data;
 // method 3:
 const dataNode = engine.ui.select({id: 'any-id'}).data;
+// if you have a dataNode, want use the functional way to operate it
+const newDataNode = engine.ui.data(dataNode)
 ```
 * Update Data Node, Component will be rerendered
 ``` Typescript
@@ -229,6 +233,8 @@ const stateNode = engine.ui({id: 'any-id'}, 'layout_id').state;
 const stateNode = engine.ui.layout('layout_id').select({id: 'any-id'}).state;
 // method 3:
 const stateNode = engine.ui.select({id: 'any-id'}).state;
+// if you have a stateNode, want use the functional way to operate it
+const newStateNode = engine.ui.state(stateNode)
 ```
 
 * Get State Node
