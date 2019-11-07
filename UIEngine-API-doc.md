@@ -192,11 +192,14 @@ dataNode.update({key: 'value});
 // or
 dataNode.key = 'value';
 ```
-* Get Data Node info
+* Delete the data
 ``` Typescript
-const error = dataNode.error;
-// or any data
-const key = dataNode.key;
+dataNode.key.delete()
+```
+
+* Get Data Node info and sorting, this will rerender the referred UI Nodes
+``` Typescript
+const value = dataNode.key.sort('asc')
 ```
 
 2. Data Pool
@@ -214,6 +217,12 @@ const data = engine.pool('foo.bar', 'my');
 const data = engine.pool('my:foo.bar')
 // Via domain func
 const data = engine.domain('my').pool('foo.bar');
+```
+
+* Set data
+``` Typescript
+const data = engine.domain('my').pool('foo.bar');
+data.key = value
 ```
 
 ### State
