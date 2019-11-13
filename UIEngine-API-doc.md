@@ -26,14 +26,23 @@ engine.register.listener.set(listeners);
 engine.register.listener.get();
 engine.register.listener.get('listener-id');
 ```
+B. Listeners
+``` TypeScript
+import * as listeners from './configs';
+// register listeners
+engine.register.listener.set(listeners);
+// get listeners are running
+engine.register.listener.get();
+engine.register.listener.get('listener-id');
+```
 
 C. Configs
 ``` TypeScript
-import * as configs from './configs';
+import * as components from './components';
 // set engine config 
-engine.config.set(configs);
+engine.register.components.set(components );
 // get config
-engine.config.get('foo.bar');
+engine.register.component.get('my:Component');
 ```
 
 * Get Root UI Node
