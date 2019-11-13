@@ -42,6 +42,7 @@ D. Configs
 import * as configs from './configs';
 // set engine config 
 engine.config(components);
+engine.config.set(components);
 // get config
 engine.config.get('my:Component');
 ```
