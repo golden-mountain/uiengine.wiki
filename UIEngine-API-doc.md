@@ -26,7 +26,7 @@ engine.register.listener.set(listeners);
 engine.register.listener.get();
 engine.register.listener.get('listener-id');
 ```
-B. Listeners
+B. Components
 ``` TypeScript
 import * as listeners from './configs';
 // register listeners
