@@ -26,13 +26,13 @@ engine.register.listener.set(listeners);
 engine.register.listener.get();
 engine.register.listener.get('listener-id');
 ```
-C. Components
+C. Component
 ``` TypeScript
-import * as listeners from './configs';
+import * as listener from './configs';
 // register listeners
 import * as components from './components';
 // set engine config 
-engine.register.components.set(components );
+engine.register.component.set(components);
 // get config
 engine.register.component.get('my:Component');
 ```
