@@ -163,9 +163,16 @@ uiNode.children({propName: 'prop'})
 // use schema prop selector: {propName: 'prop'} 
 uiNode.siblings({propName: 'prop'})
 ```
+* Node select function: closest
+``` Typescript
+// use schema prop selector: {propName: 'prop'} 
+uiNode.closest({propName: 'prop'})
+```
+2. UI Node Operations
 
+After selected the collected UINode, you can use UINode properties and methods
 
-2. UI Schema
+3. UI Schema
 Any Schema update will rerender the UI
 
 * Fetch schema object
@@ -207,18 +214,18 @@ const newDataNode = engine.ui.data(dataNode)
 ```
 * Update Data Node, Component will be rerendered
 ``` Typescript
-dataNode.update({key: 'value});
+dataNode.update({datakey: 'value});
 // or
-dataNode.key = 'value';
+dataNode.datakey= 'value';
 ```
 * Delete the data
 ``` Typescript
-dataNode.key.delete()
+dataNode.datakey.delete()
 ```
 
 * Get Data Node info and sorting, this will rerender the referred UI Nodes
 ``` Typescript
-const value = dataNode.key.sort('asc')
+const value = dataNode.datakey.sort('asc')
 ```
 
 2. Data Pool
@@ -231,17 +238,19 @@ const pool = engine.pool
 * Get the Pool data
 ``` Typescript
 // Get by domain name, 
-const data = engine.pool('foo.bar', 'my');
+const data = engine.pool('my:');
 // or use domain:data
 const data = engine.pool('my:foo.bar')
 // Via domain func
 const data = engine.domain('my').pool('foo.bar');
+// sorting
+const data = engine.domain('my').pool().sortBy({name: 'asc', host: 'desc'});
 ```
 
 * Set data
 ``` Typescript
-const data = engine.domain('my').pool('foo.bar');
-data.key = value
+engine.domain('my').pool('foo.bar', value);
+engine.pool('my:foo.bar').set(value);
 ```
 
 ### State
