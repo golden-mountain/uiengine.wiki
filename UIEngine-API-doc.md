@@ -114,6 +114,13 @@ const uiNode = engine.ui.layout('layout-id').select({id: "any_id_you_defined"});
 // or if you have a uiNode, want use the functional way to operate it
 const newUiNode = engine.ui.select(uiNode)
 ```
+* Switch working mode to : new | edit | view 
+``` Typescript
+// use standard working mode interface
+uiNode.switchWorkingMode(workingMode: IWorkingMode)
+// use mode, options
+uiNode.switchWorkingMode('new', options)
+```
 
 * Delete a selected Node
 ``` Typescript
@@ -156,6 +163,7 @@ uiNode.children({propName: 'prop'})
 // use schema prop selector: {propName: 'prop'} 
 uiNode.siblings({propName: 'prop'})
 ```
+
 
 2. UI Schema
 Any Schema update will rerender the UI
