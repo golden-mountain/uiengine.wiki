@@ -41,10 +41,10 @@ D. Configs
 ``` TypeScript
 import * as configs from './configs';
 // set engine config 
-engine.config(components);
-engine.config.set(components);
+engine.config(config );
+engine.config.set(configs);
 // get config
-engine.config.get('my:Component');
+engine.config.get('request.host');
 ```
 
 * Get Root UI Node
